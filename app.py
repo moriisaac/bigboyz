@@ -13,7 +13,7 @@ from flask import send_from_directory
 import hashlib # For ETag
 import json # For json.dumps in ETag calculation
 app = Flask(__name__)
-app.secret_key = 'your_secret_key' # Change to a secure key in production
+app.secret_key = os.environ.get('SECRET_KEY', 'change-me-in-production')
 Compress(app) # Auto-gzip HTML/JS/CSS for 70-80% size reduction & speed
 # Updated: In-memory rate limiter (per IP, 60 reqs/min on /live for real-time)
 @app.before_request
@@ -58,7 +58,7 @@ def index():
 def login():
     if request.method == 'POST':
         secret_code = request.form.get('secret_code', '').strip()
-        if secret_code == 'adminhuggingtrade':
+        if secret_code and secret_code == os.environ.get('LOGIN_SECRET', 'change-me-in-production'):
             session['authenticated'] = True
             session['login_time'] = time.time()
             flash('Access granted. Welcome to the dashboard.', 'success')

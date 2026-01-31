@@ -1,8 +1,8 @@
 {
     "SYMBOL": "XAUUSDm",
-    "MT5_ACCOUNT": 297518718,
-    "MT5_PASSWORD": "Tony12706#",
-    "MT5_SERVER": "Exness-MT5Trial9",
+    "MT5_ACCOUNT": 0,
+    "MT5_PASSWORD": "YOUR_MT5_PASSWORD",
+    "MT5_SERVER": "YourBroker-Server",
     "BASE_BALANCE": 1000,
     "BASE_LOT_SIZE": 0.1,
     "MAX_OPEN_TRADES": 4,

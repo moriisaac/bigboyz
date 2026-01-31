@@ -42,9 +42,9 @@ def load_config():
         # Default config if file not found (updated defaults for ranges + new ROC sensitivities)
         config_data = {
             "SYMBOL": "XAUUSDm",
-            "MT5_ACCOUNT": 297142287,
-            "MT5_PASSWORD": "Tony12706#",
-            "MT5_SERVER": "Exness-MT5Trial9",
+            "MT5_ACCOUNT": 0,
+            "MT5_PASSWORD": "YOUR_MT5_PASSWORD",
+            "MT5_SERVER": "YourBroker-Server",
             "BASE_BALANCE": 1000,
             "BASE_LOT_SIZE": 0.1,
             "MAX_OPEN_TRADES": 5,
