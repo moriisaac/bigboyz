@@ -1,0 +1,19 @@
+# Use this on Mac for local testing WITHOUT MT5 (app + DB + dashboards only).
+# The MetaTrader5 package is Windows-only; pip install will fail on Mac.
+# For full MT5 testing use Windows or a Windows VM.
+
+flask==2.3.3
+flask-compress==1.14
+flask-cors==4.0.0
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+pyjwt==2.8.0
+pandas==2.1.1
+numpy==1.24.3
+scipy==1.11.3
+torch==2.1.0
+pytorch-lightning==2.1.0
+pytorch-forecasting==1.0.3
+# talib  # may need brew install ta-lib first on Mac
+python-dotenv==1.0.0
+# MetaTrader5  # Windows only - do not install on Mac

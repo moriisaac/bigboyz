@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.so
+.venv/
+venv/
+ENV/
+env/
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+config.json
+
+# Large binaries and checkpoints (add via Git LFS or copy manually on Windows)
+*.ckpt
+cpu_model.pth
+dataset_params.pt
+dataset_params.pt
+best_model.ckpt
+
+# Logs and archives
+*.log
+archives/
+lightning_logs/
+predictions_*.csv
+system_logs_*.csv
+xauusd_data.csv
+processed_data.csv
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Docker
+.docker/
+
+# Stray files
+(config_key

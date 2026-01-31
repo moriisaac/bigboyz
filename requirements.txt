@@ -1,0 +1,7 @@
+torch
+pytorch-lightning
+pytorch-forecasting
+pandas
+numpy
+scipy
+ta-lib  # If install fails, comment out and use pandas-ta in code instead

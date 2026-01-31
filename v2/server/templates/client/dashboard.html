@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HuggingTrade - Dashboard</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            margin: 0;
+            padding: 1rem;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .status {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .status.running {
+            background: #0a4;
+        }
+        .status.stopped {
+            background: #a44;
+        }
+        .controls {
+            display: flex;
+            gap: 1rem;
+        }
+        button {
+            padding: 0.75rem 1.5rem;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #ccc;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: #111;
+            padding: 1rem;
+            border-radius: 4px;
+            border: 1px solid #333;
+        }
+        .stat-label {
+            font-size: 0.875rem;
+            color: #999;
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>HuggingTrade Dashboard</h1>
+        <div>
+            <span id="status" class="status stopped">Stopped</span>
+            <div class="controls">
+                <button id="startBtn">Start</button>
+                <button id="stopBtn">Stop</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-label">Total Profit</div>
+            <div class="stat-value" id="totalProfit">$0.00</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Win Rate</div>
+            <div class="stat-value" id="winRate">0%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Open Trades</div>
+            <div class="stat-value" id="openTrades">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Daily Profit</div>
+            <div class="stat-value" id="dailyProfit">$0.00</div>
+        </div>
+    </div>
+    
+    <script>
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = '/login';
+        }
+        
+        const headers = {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        };
+        
+        async function updateStatus() {
+            const res = await fetch('/api/v1/trading/status', {headers});
+            const data = await res.json();
+            document.getElementById('status').textContent = data.is_running ? 'Running' : 'Stopped';
+            document.getElementById('status').className = `status ${data.is_running ? 'running' : 'stopped'}`;
+        }
+        
+        async function updateStats() {
+            try {
+                const res = await fetch('/api/v1/stats', {headers});
+                const data = await res.json();
+                document.getElementById('totalProfit').textContent = `$${data.total_profit.toFixed(2)}`;
+                document.getElementById('winRate').textContent = `${data.win_rate.toFixed(1)}%`;
+                document.getElementById('openTrades').textContent = data.open_trades;
+                document.getElementById('dailyProfit').textContent = `$${data.daily_profit.toFixed(2)}`;
+            } catch (e) {
+                console.error('Error updating stats:', e);
+            }
+        }
+        
+        async function updateAccountInfo() {
+            try {
+                const res = await fetch('/api/v1/mt5/account', {headers});
+                const data = await res.json();
+                if (data.balance !== undefined) {
+                    // Update balance display if needed
+                }
+            } catch (e) {
+                console.error('Error updating account info:', e);
+            }
+        }
+        
+        document.getElementById('startBtn').addEventListener('click', async () => {
+            await fetch('/api/v1/trading/start', {method: 'POST', headers});
+            updateStatus();
+        });
+        
+        document.getElementById('stopBtn').addEventListener('click', async () => {
+            await fetch('/api/v1/trading/stop', {method: 'POST', headers});
+            updateStatus();
+        });
+        
+        updateStatus();
+        updateStats();
+        updateAccountInfo();
+        setInterval(updateStatus, 5000);
+        setInterval(updateStats, 10000);
+        setInterval(updateAccountInfo, 10000);
+    </script>
+</body>
+</html>
+
+
+
+
+
